@@ -101,6 +101,66 @@
   box-shadow: 0 0 0 1px rgba(45, 125, 210, 0.25);
 }
 
+/* ─── CURVED DURATION CONNECTORS (DB-diagram style) ─────────────────────── */
+/* Two curved arms per entry: one from the timeline to the card top,         */
+/* one from the card bottom back to the timeline — like an ER bracket.       */
+.tl-span {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 0;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 0;
+  --arm-color: rgba(13, 61, 107, 0.32);
+}
+
+.tl-item--education .tl-span { --arm-color: rgba(62, 180, 137, 0.48); }
+
+.tl-item:nth-child(odd)  .tl-span { right: 0; left: auto; }
+.tl-item:nth-child(even) .tl-span { left:  0; right: auto; }
+
+.tl-span::before,
+.tl-span::after {
+  content: '';
+  position: absolute;
+  width: 3.2rem;   /* matches item padding-right / padding-left */
+}
+
+/* ODD items — arms curve rightward to the center line */
+.tl-item:nth-child(odd) .tl-span::before {
+  top: 0; right: 0;
+  height: 3rem;    /* matches item padding-top */
+  border-right: 1px solid var(--arm-color);
+  border-bottom: 1px solid var(--arm-color);
+  border-bottom-right-radius: 1.2rem;
+}
+
+.tl-item:nth-child(odd) .tl-span::after {
+  bottom: 0; right: 0;
+  height: 2.8rem;  /* matches item padding-bottom */
+  border-right: 1px solid var(--arm-color);
+  border-top: 1px solid var(--arm-color);
+  border-top-right-radius: 1.2rem;
+}
+
+/* EVEN items — arms curve leftward to the center line */
+.tl-item:nth-child(even) .tl-span::before {
+  top: 0; left: 0;
+  height: 3rem;
+  border-left: 1px solid var(--arm-color);
+  border-bottom: 1px solid var(--arm-color);
+  border-bottom-left-radius: 1.2rem;
+}
+
+.tl-item:nth-child(even) .tl-span::after {
+  bottom: 0; left: 0;
+  height: 2.8rem;
+  border-left: 1px solid var(--arm-color);
+  border-top: 1px solid var(--arm-color);
+  border-top-left-radius: 1.2rem;
+}
+
 /* ─── PERIOD LABEL (centered on the line) ────────────────────────────────── */
 .tl-period-label {
   position: absolute;
@@ -156,8 +216,10 @@
 .tl-item:nth-child(odd) .tl-content::before  { right: -3.2rem; } /* arm goes right toward center */
 .tl-item:nth-child(even) .tl-content::before { left:  -3.2rem; } /* arm goes left toward center */
 
-/* static/education items with no card chrome get no arm */
-.tl-item--static .tl-content::before { display: none; }
+/* static items and work/education (which use curved connectors) get no straight arm */
+.tl-item--static .tl-content::before,
+.tl-item--work .tl-content::before,
+.tl-item--education .tl-content::before { display: none; }
 
 /* static items (no expandable content) get no card chrome */
 .tl-item--static .tl-content {
@@ -290,6 +352,28 @@
   font-weight: 400;
   color: var(--blue-mid);
 }
+
+.tl-duration {
+  display: inline-block;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--blue-mid);
+  background: rgba(13, 61, 107, 0.07);
+  border-radius: 3px;
+  padding: 0.12rem 0.45rem;
+  width: fit-content;
+  margin-top: 0.18rem;
+  align-self: flex-start;
+}
+
+.tl-item--education .tl-duration {
+  color: #2a9970;
+  background: rgba(62, 180, 137, 0.10);
+}
+
+.tl-item:nth-child(odd) .tl-duration { align-self: flex-end; }
 
 .tl-detail {
   display: block;
@@ -530,4 +614,7 @@
   }
 
   .tl-company-period::after { content: none; }
+
+  /* curved connectors hidden on mobile (single-column layout) */
+  .tl-span { display: none; }
 }

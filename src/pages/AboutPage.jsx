@@ -7,6 +7,7 @@ const TIMELINE = [
   {
     period: '2026 – Present',
     type: 'work',
+    duration: '11 mo',
     role: 'Senior Full-Stack Developer & Consultant',
     org: 'Blueside Digital',
     location: 'Remote',
@@ -35,6 +36,7 @@ const TIMELINE = [
   {
     period: '2025 – 2026',
     type: 'work',
+    duration: '1 yr',
     role: 'Web Platforms Lead',
     org: 'LifeNet Health',
     location: 'Richmond, Virginia · Hybrid',
@@ -60,6 +62,7 @@ const TIMELINE = [
   {
     period: '2021 – 2025',
     type: 'work',
+    duration: '4 yr 3 mo',
     role: 'Sr. Web Developer',
     org: 'minds + assembly',
     location: 'New York, New York · Remote',
@@ -76,6 +79,7 @@ const TIMELINE = [
   {
     period: '2021',
     type: 'education',
+    duration: '2 yr',
     role: 'Master of Science, Enterprise Application Development',
     org: 'Aspen University',
     detail: 'Information Systems Technology',
@@ -88,6 +92,7 @@ const TIMELINE = [
   {
     period: '2017 – 2021',
     type: 'work',
+    duration: '4 yr 1 mo',
     role: 'Healthcare & Government Software Developer',
     org: 'Virginia',
     companies: [
@@ -151,6 +156,7 @@ const TIMELINE = [
   {
     period: '2018',
     type: 'education',
+    duration: '2 yr',
     role: "Bachelor's in Web Technologies",
     org: 'Bellevue University',
     detail: null,
@@ -171,6 +177,7 @@ const TIMELINE = [
   {
     period: '2011 – 2017',
     type: 'work',
+    duration: '6 yr',
     role: 'Front-End Web Developer',
     org: 'Marketing · Advertising · Publishing & Pharma',
     companies: [
@@ -238,6 +245,7 @@ const TIMELINE = [
   {
     period: '2012 – 2013',
     type: 'work',
+    duration: '1 yr',
     role: 'Writer',
     org: 'Smoking Designers',
     location: 'Science and Technology',
@@ -246,6 +254,7 @@ const TIMELINE = [
   {
     period: '2008 – 2011',
     type: 'education',
+    duration: '3 yr',
     role: 'Associate of Applied Sciences, Internet Applications Development',
     org: 'Reynolds College',
     detail: 'Information Systems Technology',
@@ -293,12 +302,13 @@ export default function AboutPage() {
         </div>
 
         <div className="about-timeline" aria-label="Career timeline">
-          {TIMELINE.map(({ period, type, role, org, location, detail, status, intro, bullets, companies, eduDetail }, i) => {
+          {TIMELINE.map(({ period, type, duration, role, org, location, detail, status, intro, bullets, companies, eduDetail }, i) => {
             const hasDetail = !!(intro || bullets?.length || companies?.length || eduDetail);
             const isOpen    = expanded.has(i);
 
             return (
               <div key={i} className={`tl-item tl-item--${type}${!hasDetail ? ' tl-item--static' : ''}`}>
+                {(type === 'work' || type === 'education') && hasDetail && <div className="tl-span" aria-hidden="true" />}
                 <div className="tl-period-label" aria-hidden="true">{period}</div>
 
                 <div className="tl-content">
@@ -315,6 +325,7 @@ export default function AboutPage() {
                       </span>
                       <span className="tl-role">{role}</span>
                       <span className="tl-org">{org}</span>
+                      {duration && <span className="tl-duration">{duration}</span>}
                       {location && <span className="tl-location">{location}</span>}
                       {detail   && <span className="tl-detail">{detail}</span>}
                       {status   && <span className={`tl-cert-status tl-cert-status--${status}`}>{status}</span>}
@@ -329,6 +340,7 @@ export default function AboutPage() {
                       </span>
                       <span className="tl-role">{role}</span>
                       <span className="tl-org">{org}</span>
+                      {duration && <span className="tl-duration">{duration}</span>}
                       {location && <span className="tl-location">{location}</span>}
                       {detail   && <span className="tl-detail">{detail}</span>}
                       {status   && <span className={`tl-cert-status tl-cert-status--${status}`}>{status}</span>}

@@ -36,7 +36,7 @@ export default function App() {
         <nav className="global-footer-nav" aria-label="Footer navigation">
           {[
             { to: '/blog',          label: 'Blog' },
-            { to: '/about',         label: 'CV' },
+            { to: '/about',         label: 'About' },
             { to: '/portfolio',     label: 'Portfolio' },
             { to: '/case-studies',  label: 'Case Studies' },
             { to: '/contact',       label: 'Contact' },

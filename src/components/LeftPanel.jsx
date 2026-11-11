@@ -38,9 +38,6 @@ export default function LeftPanel() {
           <Link className="contact-link" to="/about">Background &amp; Experience</Link>
         </div>
 
-        <div className="contact-block" style={{ marginTop: '0.8rem' }}>
-          <span className="contact-link contact-link--disabled" aria-disabled="true">Login</span>
-        </div>
       </nav>
 
       <div className="availability">
