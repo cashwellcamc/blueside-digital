@@ -7,7 +7,7 @@ const TIMELINE = [
   {
     period: '2026 – Present',
     type: 'work',
-    duration: '11 mo',
+    duration: '7 mo',
     role: 'Senior Full-Stack Developer & Consultant',
     org: 'Blueside Digital',
     location: 'Remote',
