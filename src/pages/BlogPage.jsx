@@ -271,7 +271,7 @@ export default function BlogPage() {
                         </time>
                       )}
                       {article.viewCount > 0 && (
-                        <span className="blog-article-views">{article.viewCount + 100} views</span>
+                        <span className="blog-article-views">{article.viewCount + 49} views</span>
                       )}
                     </div>
                     <h2 id={`title-${article._id}`} className="blog-card-title">

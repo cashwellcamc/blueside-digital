@@ -15,7 +15,7 @@ const client = createClient({
   projectId:  'dnjgcd6l',
   dataset:    'production',
   apiVersion: '2026-06-02',
-  useCdn:     true,
+  useCdn:     false,
 });
 
 const articles = await client.fetch(`

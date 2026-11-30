@@ -573,3 +573,12 @@ html, body {
   letter-spacing: 0.08em;
   color: rgba(255, 255, 255, 0.28);
 }
+
+.global-footer-social {
+  color: rgba(255, 255, 255, 0.28);
+  display: flex;
+  align-items: center;
+  transition: color 0.15s;
+}
+
+.global-footer-social:hover { color: rgba(255, 255, 255, 0.75); }
