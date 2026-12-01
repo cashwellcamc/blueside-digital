@@ -232,12 +232,19 @@ export default function ArticlePage() {
       setMeta('meta[property="article:published_time"]', 'content', article.publishedAt);
     }
     const ogImg = sanityTwitterImg(article.mainImage);
+    const removeMeta = (selector) => { document.querySelector(selector)?.remove(); };
     if (ogImg) {
       setMeta('meta[property="og:image"]',       'content', ogImg);
       setMeta('meta[property="og:image:width"]', 'content', '1200');
       setMeta('meta[property="og:image:height"]','content', '630');
       setMeta('meta[name="twitter:image"]',      'content', ogImg);
       setMeta('meta[name="twitter:card"]',       'content', 'summary_large_image');
+    } else {
+      removeMeta('meta[property="og:image"]');
+      removeMeta('meta[property="og:image:width"]');
+      removeMeta('meta[property="og:image:height"]');
+      removeMeta('meta[name="twitter:image"]');
+      setMeta('meta[name="twitter:card"]', 'content', 'summary');
     }
     return () => {
       document.title = 'Blueside Digital | WCAG & ADA Accessibility Consulting';
@@ -247,6 +254,10 @@ export default function ArticlePage() {
       setMeta('meta[property="og:url"]',         'content', `${SITE}/`);
       setMeta('meta[property="og:type"]',        'content', 'website');
       setMeta('meta[name="twitter:card"]',       'content', 'summary');
+      removeMeta('meta[property="og:image"]');
+      removeMeta('meta[property="og:image:width"]');
+      removeMeta('meta[property="og:image:height"]');
+      removeMeta('meta[name="twitter:image"]');
     };
   }, [article]);
 
