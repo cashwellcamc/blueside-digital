@@ -87,12 +87,6 @@ const SERVICES = [
     desc: 'HIPAA-aligned development practices, secure coding standards, and vulnerability awareness for regulated digital environments.',
     featured: true,
   },
-  {
-    icon: '◎',
-    title: 'AI & Governance',
-    desc: 'Governance frameworks, prompt engineering, and auditing AI systems for bias, compliance, and responsible deployment in regulated environments.',
-    featured: true,
-  },
 ];
 
 export default function RightPanel() {

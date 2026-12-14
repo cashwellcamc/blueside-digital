@@ -27,11 +27,7 @@ export default function LeftPanel() {
         </div>
 
         <div className="contact-block" style={{ marginTop: '0.8rem' }}>
-          <Link className="contact-link" to="/case-studies">Case Studies</Link>
-        </div>
-
-        <div className="contact-block" style={{ marginTop: '0.8rem' }}>
-          <Link className="contact-link" to="/portfolio">Selected Projects</Link>
+          <Link className="contact-link" to="/work">Work</Link>
         </div>
 
         <div className="contact-block" style={{ marginTop: '0.8rem' }}>

@@ -3,8 +3,7 @@ import LeftPanel from './components/LeftPanel';
 import RightPanel from './components/RightPanel';
 import BlogPage from './pages/BlogPage';
 import ArticlePage from './pages/ArticlePage';
-import CaseStudiesPage from './pages/CaseStudiesPage';
-import PortfolioPage from './pages/PortfolioPage';
+import WorkPage from './pages/WorkPage';
 import AboutPage from './pages/AboutPage';
 import ContactPage from './pages/ContactPage';
 import LoginPage from './pages/LoginPage';
@@ -26,8 +25,7 @@ export default function App() {
         <Route path="/" element={<HomePage />} />
         <Route path="/blog" element={<BlogPage />} />
         <Route path="/blog/:slug" element={<ArticlePage />} />
-        <Route path="/case-studies" element={<CaseStudiesPage />} />
-        <Route path="/portfolio" element={<PortfolioPage />} />
+        <Route path="/work" element={<WorkPage />} />
         <Route path="/about" element={<AboutPage />} />
         <Route path="/contact" element={<ContactPage />} />
         <Route path="/login" element={<LoginPage />} />
@@ -35,11 +33,10 @@ export default function App() {
       <footer className="global-footer">
         <nav className="global-footer-nav" aria-label="Footer navigation">
           {[
-            { to: '/blog',          label: 'Blog' },
-            { to: '/about',         label: 'About' },
-            { to: '/portfolio',     label: 'Portfolio' },
-            { to: '/case-studies',  label: 'Case Studies' },
-            { to: '/contact',       label: 'Contact' },
+            { to: '/blog',    label: 'Blog' },
+            { to: '/about',   label: 'About' },
+            { to: '/work',    label: 'Work' },
+            { to: '/contact', label: 'Contact' },
           ].map(({ to, label }) => (
             <Link key={to} to={to} className="global-footer-link">{label}</Link>
           ))}

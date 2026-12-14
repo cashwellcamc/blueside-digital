@@ -160,6 +160,24 @@
 
 .pf-link--ghost:hover { background: var(--off-white); }
 
+/* ─── WORK PAGE ──────────────────────────────────────────────────────────── */
+.work-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2.4rem;
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.work-type-badge {
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--blue-light);
+  padding: 1.6rem 1.8rem 0;
+}
+
 /* ─── RESPONSIVE ─────────────────────────────────────────────────────────── */
 @media (max-width: 860px) {
   .pf-grid {
